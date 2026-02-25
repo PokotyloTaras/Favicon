@@ -1,14 +1,15 @@
 import { createServer } from 'node:http';
 import { readFileSync } from 'node:fs';
 import sharp from 'sharp';
-const favicon = readFileSync('./img/favicon-32x32.png');
-const appleIcon = readFileSync('./img/apple-touch-icon.png'); // <-- ADD THIS
+const favicon = readFileSync('./favicon-32x32.png');
+const appleIcon = readFileSync('./apple-touch-icon.png'); // <-- ADD THIS
 const server = createServer(async (req, res) => {
     console.log(req.url);
+    if (req.url === '/favicon.ico') {
     try {
-      const image = await readFile('./img/favicon-32x32.png');
+    //   const image = await readFile('./favicon-32x32.png');
 
-      const resizedImage = await sharp(image)
+      const resizedImage = await sharp(favicon)
         .resize(100, 100)
         .png()
         .toBuffer();
@@ -21,12 +22,11 @@ const server = createServer(async (req, res) => {
     }
     return;
   }
-  }
   if (req.url === '/image') {
     try {
-      const image = await readFile('./img/apple-touch-icon.png');
+    //   const image = await readFile('./apple-touch-icon.png');
 
-      const resizedImage = await sharp(image)
+      const resizedImage = await sharp(appleIcon)
         .resize(100, 100)
         .png()
         .toBuffer();
@@ -34,6 +34,7 @@ const server = createServer(async (req, res) => {
       res.writeHead(200, { 'Content-Type': 'image/png' });
       res.end(resizedImage);
     } catch (err) {
+        console.error(err)
       res.writeHead(500);
       res.end('Error processing image');
     }
